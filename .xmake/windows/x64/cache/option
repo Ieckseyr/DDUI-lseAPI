@@ -1,0 +1,28 @@
+{
+    target_type = {
+        __sourceinfo_default = {
+            server = {
+                line = 19,
+                file = [[.\xmake.lua]]
+            }
+        },
+        values = {
+            "server",
+            "client"
+        },
+        __scriptdir = [[E:\111FWQ\ZSZM192\plugins\ddui-lseAPI]],
+        showmenu = true,
+        __sourceinfo_values = {
+            client = {
+                line = 21,
+                file = [[.\xmake.lua]]
+            },
+            server = {
+                line = 21,
+                file = [[.\xmake.lua]]
+            }
+        },
+        __sourceinfo_showmenu = { },
+        default = "server"
+    }
+}

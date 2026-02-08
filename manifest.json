@@ -1,0 +1,14 @@
+{
+    "name": "ddui-lseAPI",
+    "entry": "ddui-lseAPI.dll",
+    "version": "1.0.0",
+    "type": "native",
+    "platform": "server",
+    "description": "DDUI LSE 导出模块 - 将 ll::form 表单 API (SimpleForm/CustomForm/ModalForm + sendUpdate 动态刷新) 通过 LegacyRemoteCall 导出给 LSE 脚本插件使用",
+    "author": "伊希娅 (QQ: 3529832433)",
+    "dependencies": [
+        {
+            "name": "LegacyRemoteCall"
+        }
+    ]
+}

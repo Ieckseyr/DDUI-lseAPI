@@ -1,0 +1,11 @@
+{
+    cmdlines = {
+        [[xmake lua "C:\\\\Program Files\\\\xmake\\\\modules\\\\private\\\\utils\\\\statistics.lua"]],
+        "xmake show -l packages",
+        "xmake f -m release -y",
+        "xmake -y",
+        "xmake -y",
+        "xmake -y",
+        "xmake -y"
+    }
+}

@@ -1,0 +1,139 @@
+{
+    swift_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    nasm_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    ["tool_target_ddui-lseAPI_windows_x64_sh"] = {
+        toolname = "link",
+        toolchain_info = {
+            plat = "windows",
+            arch = "x64",
+            name = "msvc",
+            cachekey = "msvc_arch_x64_plat_windows"
+        },
+        program = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe]]
+    },
+    yasm_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    clang_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __global = true
+    },
+    cuda_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    ["tool_target_ddui-lseAPI_windows_x64_cxx"] = {
+        toolname = "cl",
+        toolchain_info = {
+            arch = "x64",
+            plat = "windows",
+            name = "msvc",
+            cachekey = "msvc_arch_x64_plat_windows"
+        },
+        program = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe]]
+    },
+    gfortran_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    nim_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = false,
+        __global = true
+    },
+    fpc_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    rust_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    },
+    zig_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __global = true
+    },
+    msvc_arch_x64_plat_windows = {
+        __checked = "2022",
+        plat = "windows",
+        vcvars = {
+            VSInstallDir = [[D:\VS\VS\]],
+            VCToolsRedistDir = [[D:\VS\VS\VC\Redist\MSVC\14.44.35112\]],
+            VS170COMNTOOLS = [[D:\VS\VS\Common7\Tools\]],
+            LIBPATH = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\lib\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;D:\Windows Kits\10\UnionMetadata\10.0.26100.0;D:\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;D:\VS\VS\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\lib\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\lib\x86\store\references;D:\Windows Kits\10\UnionMetadata\10.0.26100.0;D:\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319]],
+            VSCMD_ARG_TGT_ARCH = "x64",
+            VCIDEInstallDir = [[D:\VS\VS\Common7\IDE\VC\]],
+            INCLUDE = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\include;D:\VS\VS\VC\Tools\MSVC\14.44.35207\ATLMFC\include;D:\VS\VS\VC\Auxiliary\VS\include;D:\Windows Kits\10\include\10.0.26100.0\ucrt;D:\Windows Kits\10\\include\10.0.26100.0\\um;D:\Windows Kits\10\\include\10.0.26100.0\\shared;D:\Windows Kits\10\\include\10.0.26100.0\\winrt;D:\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um;D:\VS\VS\VC\Tools\MSVC\14.44.35207\include;D:\VS\VS\VC\Tools\MSVC\14.44.35207\ATLMFC\include;D:\VS\VS\VC\Auxiliary\VS\include;D:\Windows Kits\10\include\10.0.26100.0\ucrt;D:\Windows Kits\10\\include\10.0.26100.0\\um;D:\Windows Kits\10\\include\10.0.26100.0\\shared;D:\Windows Kits\10\\include\10.0.26100.0\\winrt;D:\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um;D:\Windows Kits\10\Include\10.0.26100.0\ucrt;D:\Windows Kits\10\Include\10.0.26100.0\um;D:\Windows Kits\10\Include\10.0.26100.0\shared]],
+            VCToolsInstallDir = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\]],
+            VCToolsVersion = "14.44.35207",
+            UniversalCRTSdkDir = [[D:\Windows Kits\10\]],
+            WindowsLibPath = [[D:\Windows Kits\10\UnionMetadata\10.0.26100.0;D:\Windows Kits\10\References\10.0.26100.0]],
+            UCRTVersion = "10.0.26100.0",
+            LIB = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;D:\Windows Kits\10\lib\10.0.26100.0\ucrt\x64;D:\Windows Kits\10\\lib\10.0.26100.0\\um\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\ATLMFC\lib\x64;D:\VS\VS\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\lib\um\x64;D:\Windows Kits\10\lib\10.0.26100.0\ucrt\x64;D:\Windows Kits\10\\lib\10.0.26100.0\\um\x64;D:\Windows Kits\10\Lib\10.0.26100.0\ucrt\x64;D:\Windows Kits\10\Lib\10.0.26100.0\um\x64]],
+            DevEnvdir = [[D:\VS\VS\Common7\IDE\]],
+            VSCMD_ARG_app_plat = "Desktop",
+            VisualStudioVersion = "17.0",
+            VSCMD_ARG_HOST_ARCH = "x64",
+            WindowsSDKVersion = "10.0.26100.0",
+            WindowsSdkBinPath = [[D:\Windows Kits\10\bin\]],
+            WindowsSdkDir = [[D:\Windows Kits\10\]],
+            PATH = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;D:\VS\VS\Common7\IDE\VC\VCPackages;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\TestWindow;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;D:\VS\VS\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;D:\VS\VS\Team Tools\DiagnosticsHub\Collector;D:\Windows Kits\10\bin\10.0.26100.0\\x64;D:\Windows Kits\10\bin\\x64;D:\VS\VS\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;D:\VS\VS\Common7\IDE\;D:\VS\VS\Common7\Tools\;D:\VS\VS\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;D:\VS\VS\Common7\IDE\VC\VCPackages;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\TestWindow;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;D:\VS\VS\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;D:\VS\VS\Team Tools\DiagnosticsHub\Collector;D:\Windows Kits\10\bin\10.0.26100.0\\x64;D:\Windows Kits\10\bin\\x64;D:\VS\VS\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;D:\VS\VS\Common7\IDE\;D:\VS\VS\Common7\Tools\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Users\MCMin\AppData\Roaming\.minecraft\runtime\java-runtime-delta;C:\Program Files\dotnet\;C:\Program Files\xmake;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\nodejs\;C:\Program Files\Git\cmd;D:\Windows Kits\10\Windows Performance Toolkit\;C:\Users\MCMin\AppData\Local\Microsoft\WindowsApps;C:\Users\MCMin\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\MCMin\.dotnet\tools;C:\Users\MCMin\AppData\Roaming\.minecraft\runtime\java-runtime-delta;;C:\Program Files\mitmproxy\bin;C:\Users\MCMin\AppData\Local\Programs\Kiro\bin;C:\Users\MCMin\AppData\Roaming\npm;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;D:\VS\VS\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;D:\VS\VS\VC\vcpkg;D:\Windows Kits\10\bin\10.0.26100.0\x64;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;D:\VS\VS\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;D:\VS\VS\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;D:\VS\VS\VC\vcpkg]],
+            VCInstallDir = [[D:\VS\VS\VC\]],
+            WindowsSdkVerBinPath = [[D:\Windows Kits\10\bin\10.0.26100.0\]],
+            ExtensionSdkDir = [[C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs]],
+            VSCMD_VER = "17.14.24"
+        },
+        vs_sdkver = "10.0.26100.0",
+        vs_toolset = "14.44.35207",
+        vcarchs = {
+            "arm",
+            "arm64",
+            "arm64ec",
+            "x64",
+            "x86"
+        },
+        vs = "2022",
+        arch = "x64",
+        __global = true
+    },
+    ["tool_target_ddui-lseAPI_windows_x64_ld"] = {
+        toolname = "link",
+        toolchain_info = {
+            arch = "x64",
+            plat = "windows",
+            name = "msvc",
+            cachekey = "msvc_arch_x64_plat_windows"
+        },
+        program = [[D:\VS\VS\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe]]
+    },
+    go_arch_x64_plat_windows = {
+        plat = "windows",
+        arch = "x64",
+        __checked = true,
+        __global = true
+    }
+}
