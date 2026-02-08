@@ -47,4 +47,4 @@ void FormStore::clear() {
     mForms.clear();
 }
 
-} // namespace ddui_export
+}

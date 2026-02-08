@@ -15,4 +15,4 @@ private:
     ll::mod::NativeMod& mSelf;
 };
 
-} // namespace ddui_export
+}

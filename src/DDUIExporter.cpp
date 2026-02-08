@@ -1,5 +1,6 @@
 ﻿#include "DDUIExporter.h"
 #include "FormStore.h"
+#include "FormInterceptor.h"
 #include "ModEntry.h"
 
 #include <RemoteCallAPI.h>
@@ -16,14 +17,12 @@ static constexpr const char* NS_SIMPLE = "DDUI_Simple";
 static constexpr const char* NS_CUSTOM = "DDUI_Custom";
 static constexpr const char* NS_MODAL  = "DDUI_Modal";
 
-// 杈呭姪锛氭牴鎹帺瀹跺悕鑾峰彇 Player*
 static Player* getPlayer(std::string const& name) {
     auto level = ll::service::getLevel();
     if (!level) return nullptr;
     return level->getPlayer(name);
 }
 
-// 杈呭姪锛氳幏鍙栫帺瀹跺悕
 static std::string playerName(Player& p) {
     return p.getRealName();
 }
@@ -34,23 +33,19 @@ void DDUIExporter::exportAll() {
     exportSimpleForm();
     exportCustomForm();
     exportModalForm();
+    exportInterceptor();
+    exportRawForms();
     logger.info("All DDUI functions exported.");
 }
 
-// ============================================================================
-// SimpleForm (瀵瑰簲 DDUI 鐨?CustomForm 绾寜閽ā寮?/ ActionFormData)
-// 鏀寔: label, header, divider, button, sendTo, sendUpdate
-// ============================================================================
 void DDUIExporter::exportSimpleForm() {
     auto& store = FormStore::getInstance();
 
-    // create(title) -> formId
     RemoteCall::exportAs(NS_SIMPLE, "create",
         [&store](std::string const& title) -> int64_t {
             return store.createSimple(title);
         });
 
-    // setTitle(formId, title) -> bool
     RemoteCall::exportAs(NS_SIMPLE, "setTitle",
         [&store](int64_t id, std::string const& title) -> bool {
             auto* v = store.get(id);
@@ -61,7 +56,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // setContent(formId, content) -> bool
     RemoteCall::exportAs(NS_SIMPLE, "setContent",
         [&store](int64_t id, std::string const& content) -> bool {
             auto* v = store.get(id);
@@ -72,7 +66,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // appendHeader(formId, text) -> bool
     RemoteCall::exportAs(NS_SIMPLE, "appendHeader",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -83,7 +76,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // appendLabel(formId, text) -> bool
     RemoteCall::exportAs(NS_SIMPLE, "appendLabel",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -94,7 +86,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // appendDivider(formId) -> bool
     RemoteCall::exportAs(NS_SIMPLE, "appendDivider",
         [&store](int64_t id) -> bool {
             auto* v = store.get(id);
@@ -105,8 +96,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // appendButton(formId, text, imageData, imageType) -> bool
-    // 鎸夐挳鍥炶皟閫氳繃 sendTo 鐨勫叏灞€鍥炶皟澶勭悊
     RemoteCall::exportAs(NS_SIMPLE, "appendButton",
         [&store](int64_t id, std::string const& text,
                  std::string const& imageData, std::string const& imageType) -> bool {
@@ -122,9 +111,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // sendTo(formId, playerName, callbackNs, callbackFn) -> bool
-    // 鍥炶皟绛惧悕: callback(playerName: string, selection: int)
-    // selection = -1 琛ㄧず鍙栨秷
     RemoteCall::exportAs(NS_SIMPLE, "sendTo",
         [&store](int64_t id, std::string const& playerName,
                  std::string const& cbNs, std::string const& cbFn) -> bool {
@@ -148,8 +134,6 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // sendUpdate(formId, playerName, callbackNs, callbackFn) -> bool
-    // 鍔ㄦ€佹洿鏂板凡鎵撳紑鐨勮〃鍗曪紙DDUI 鏍稿績鐗规€э級
     RemoteCall::exportAs(NS_SIMPLE, "sendUpdate",
         [&store](int64_t id, std::string const& playerName,
                  std::string const& cbNs, std::string const& cbFn) -> bool {
@@ -173,28 +157,20 @@ void DDUIExporter::exportSimpleForm() {
             return true;
         });
 
-    // destroy(formId) -> bool
     RemoteCall::exportAs(NS_SIMPLE, "destroy",
         [&store](int64_t id) -> bool {
             return store.remove(id);
         });
 }
 
-// ============================================================================
-// CustomForm (瀵瑰簲 DDUI 鐨?CustomForm 杈撳叆妯″紡 / ModalFormData)
-// 鏀寔: header, label, divider, input, toggle, dropdown, slider, stepSlider
-//       sendTo, sendUpdate
-// ============================================================================
 void DDUIExporter::exportCustomForm() {
     auto& store = FormStore::getInstance();
 
-    // create(title) -> formId
     RemoteCall::exportAs(NS_CUSTOM, "create",
         [&store](std::string const& title) -> int64_t {
             return store.createCustom(title);
         });
 
-    // setTitle(formId, title) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "setTitle",
         [&store](int64_t id, std::string const& title) -> bool {
             auto* v = store.get(id);
@@ -205,7 +181,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // setSubmitButton(formId, text) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "setSubmitButton",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -216,7 +191,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendHeader(formId, text) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendHeader",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -227,7 +201,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendLabel(formId, text) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendLabel",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -238,7 +211,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendDivider(formId) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendDivider",
         [&store](int64_t id) -> bool {
             auto* v = store.get(id);
@@ -249,7 +221,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendInput(formId, name, text, placeholder, defaultVal, tooltip) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendInput",
         [&store](int64_t id, std::string const& name, std::string const& text,
                  std::string const& placeholder, std::string const& defaultVal,
@@ -262,7 +233,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendToggle(formId, name, text, defaultVal, tooltip) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendToggle",
         [&store](int64_t id, std::string const& name, std::string const& text,
                  bool defaultVal, std::string const& tooltip) -> bool {
@@ -274,7 +244,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendDropdown(formId, name, text, options, defaultIdx, tooltip) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendDropdown",
         [&store](int64_t id, std::string const& name, std::string const& text,
                  std::vector<std::string> options, int defaultIdx,
@@ -287,7 +256,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendSlider(formId, name, text, min, max, step, defaultVal, tooltip) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendSlider",
         [&store](int64_t id, std::string const& name, std::string const& text,
                  double min, double max, double step, double defaultVal,
@@ -300,7 +268,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // appendStepSlider(formId, name, text, steps, defaultIdx, tooltip) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "appendStepSlider",
         [&store](int64_t id, std::string const& name, std::string const& text,
                  std::vector<std::string> steps, int defaultIdx,
@@ -313,10 +280,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // sendTo(formId, playerName, callbackNs, callbackFn) -> bool
-    // 鍥炶皟绛惧悕: callback(playerName: string, dataJson: string)
-    // dataJson 鏄?JSON 瀛楃涓诧紝鍖呭惈鎵€鏈夋帶浠剁殑鍊?{"name": value, ...}
-    // 鍙栨秷鏃?dataJson = ""
     RemoteCall::exportAs(NS_CUSTOM, "sendTo",
         [&store](int64_t id, std::string const& playerName,
                  std::string const& cbNs, std::string const& cbFn) -> bool {
@@ -338,7 +301,6 @@ void DDUIExporter::exportCustomForm() {
                             p.getRealName(), "");
                         return;
                     }
-                    // 搴忓垪鍖栫粨鏋滀负 JSON
                     std::string json = "{";
                     bool first = true;
                     for (auto const& [key, val] : result.value()) {
@@ -346,7 +308,6 @@ void DDUIExporter::exportCustomForm() {
                         first = false;
                         json += "\"" + key + "\":";
                         if (auto* s = std::get_if<std::string>(&val)) {
-                            // 杞箟瀛楃涓蹭腑鐨勭壒娈婂瓧绗?
                             json += "\"";
                             for (char c : *s) {
                                 if (c == '"') json += "\\\"";
@@ -369,8 +330,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // sendUpdate(formId, playerName, callbackNs, callbackFn) -> bool
-    // 鍔ㄦ€佹洿鏂板凡鎵撳紑鐨勮〃鍗?
     RemoteCall::exportAs(NS_CUSTOM, "sendUpdate",
         [&store](int64_t id, std::string const& playerName,
                  std::string const& cbNs, std::string const& cbFn) -> bool {
@@ -421,8 +380,6 @@ void DDUIExporter::exportCustomForm() {
             return true;
         });
 
-    // getFormData(formId) -> string (JSON)
-    // 鑾峰彇琛ㄥ崟鐨?JSON 鏁版嵁锛堣皟璇曠敤锛?
     RemoteCall::exportAs(NS_CUSTOM, "getFormData",
         [&store](int64_t id) -> std::string {
             auto* v = store.get(id);
@@ -432,27 +389,21 @@ void DDUIExporter::exportCustomForm() {
             return (*form)->getFormData();
         });
 
-    // destroy(formId) -> bool
     RemoteCall::exportAs(NS_CUSTOM, "destroy",
         [&store](int64_t id) -> bool {
             return store.remove(id);
         });
 }
 
-// ============================================================================
-// ModalForm (瀵瑰簲 DDUI 鐨?MessageBox)
-// ============================================================================
 void DDUIExporter::exportModalForm() {
     auto& store = FormStore::getInstance();
 
-    // create(title, content, button1, button2) -> formId
     RemoteCall::exportAs(NS_MODAL, "create",
         [&store](std::string const& title, std::string const& content,
                  std::string const& btn1, std::string const& btn2) -> int64_t {
             return store.createModal(title, content, btn1, btn2);
         });
 
-    // setTitle(formId, title) -> bool
     RemoteCall::exportAs(NS_MODAL, "setTitle",
         [&store](int64_t id, std::string const& title) -> bool {
             auto* v = store.get(id);
@@ -463,7 +414,6 @@ void DDUIExporter::exportModalForm() {
             return true;
         });
 
-    // setContent(formId, content) -> bool
     RemoteCall::exportAs(NS_MODAL, "setContent",
         [&store](int64_t id, std::string const& content) -> bool {
             auto* v = store.get(id);
@@ -474,7 +424,6 @@ void DDUIExporter::exportModalForm() {
             return true;
         });
 
-    // setUpperButton(formId, text) -> bool
     RemoteCall::exportAs(NS_MODAL, "setUpperButton",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -485,7 +434,6 @@ void DDUIExporter::exportModalForm() {
             return true;
         });
 
-    // setLowerButton(formId, text) -> bool
     RemoteCall::exportAs(NS_MODAL, "setLowerButton",
         [&store](int64_t id, std::string const& text) -> bool {
             auto* v = store.get(id);
@@ -496,9 +444,6 @@ void DDUIExporter::exportModalForm() {
             return true;
         });
 
-    // sendTo(formId, playerName, callbackNs, callbackFn) -> bool
-    // 鍥炶皟绛惧悕: callback(playerName: string, selection: int)
-    // selection: 1 = upper button, 0 = lower button, -1 = canceled
     RemoteCall::exportAs(NS_MODAL, "sendTo",
         [&store](int64_t id, std::string const& playerName,
                  std::string const& cbNs, std::string const& cbFn) -> bool {
@@ -525,7 +470,6 @@ void DDUIExporter::exportModalForm() {
             return true;
         });
 
-    // sendUpdate(formId, playerName, callbackNs, callbackFn) -> bool
     RemoteCall::exportAs(NS_MODAL, "sendUpdate",
         [&store](int64_t id, std::string const& playerName,
                  std::string const& cbNs, std::string const& cbFn) -> bool {
@@ -552,11 +496,93 @@ void DDUIExporter::exportModalForm() {
             return true;
         });
 
-    // destroy(formId) -> bool
     RemoteCall::exportAs(NS_MODAL, "destroy",
         [&store](int64_t id) -> bool {
             return store.remove(id);
         });
 }
 
-} // namespace ddui_export
+void DDUIExporter::exportInterceptor() {
+    auto& interceptor = FormInterceptor::getInstance();
+
+    static constexpr const char* NS_INTERCEPT = "DDUI_Intercept";
+
+    RemoteCall::exportAs(NS_INTERCEPT, "sendIntercepted",
+        [&interceptor](std::string const& playerName, std::string const& formJSON,
+                       std::string const& cbNs, std::string const& cbFn) -> int64_t {
+            uint32_t formId = interceptor.sendInterceptedForm(playerName, formJSON, cbNs, cbFn);
+            if (formId == 0) return -1;
+            return static_cast<int64_t>(formId);
+        });
+
+    RemoteCall::exportAs(NS_INTERCEPT, "updateIntercepted",
+        [&interceptor](std::string const& playerName, int64_t formId,
+                       std::string const& newFormJSON) -> bool {
+            return interceptor.updateFormJSON(playerName, static_cast<uint32_t>(formId), newFormJSON);
+        });
+
+    RemoteCall::exportAs(NS_INTERCEPT, "closeIntercepted",
+        [&interceptor](std::string const& playerName, int64_t formId) -> bool {
+            return interceptor.closeForm(playerName, static_cast<uint32_t>(formId));
+        });
+
+    RemoteCall::exportAs(NS_INTERCEPT, "closeAllIntercepted",
+        [&interceptor](std::string const& playerName) -> bool {
+            interceptor.closeAllForms(playerName);
+            return true;
+        });
+}
+
+void DDUIExporter::exportRawForms() {
+    static constexpr const char* NS_RAW = "DDUI_Raw";
+
+    RemoteCall::exportAs(NS_RAW, "sendRawTo",
+        [](std::string const& playerName, std::string const& formJSON,
+           std::string const& cbNs, std::string const& cbFn) -> bool {
+            auto* player = getPlayer(playerName);
+            if (!player) return false;
+
+            std::string ns = cbNs, fn = cbFn;
+            return ll::form::Form::sendRawTo(*player, formJSON,
+                [ns, fn](Player& p, std::optional<std::string> response, ll::form::FormCancelReason reason) {
+                    if (ns.empty() || fn.empty()) return;
+                    if (!RemoteCall::hasFunc(ns, fn)) return;
+                    try {
+                        std::string resp;
+                        if (reason.has_value() || !response.has_value()) {
+                            resp = "";
+                        } else {
+                            resp = response.value();
+                        }
+                        RemoteCall::importAs<void(std::string const&, std::string const&)>(ns, fn)(
+                            p.getRealName(), resp);
+                    } catch (...) {}
+                });
+        });
+
+    RemoteCall::exportAs(NS_RAW, "sendRawUpdate",
+        [](std::string const& playerName, std::string const& formJSON,
+           std::string const& cbNs, std::string const& cbFn) -> bool {
+            auto* player = getPlayer(playerName);
+            if (!player) return false;
+
+            std::string ns = cbNs, fn = cbFn;
+            return ll::form::Form::sendRawUpdate(*player, formJSON,
+                [ns, fn](Player& p, std::optional<std::string> response, ll::form::FormCancelReason reason) {
+                    if (ns.empty() || fn.empty()) return;
+                    if (!RemoteCall::hasFunc(ns, fn)) return;
+                    try {
+                        std::string resp;
+                        if (reason.has_value() || !response.has_value()) {
+                            resp = "";
+                        } else {
+                            resp = response.value();
+                        }
+                        RemoteCall::importAs<void(std::string const&, std::string const&)>(ns, fn)(
+                            p.getRealName(), resp);
+                    } catch (...) {}
+                });
+        });
+}
+
+}
